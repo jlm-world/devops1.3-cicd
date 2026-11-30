@@ -1,66 +1,41 @@
-# Project 3 — CI/CD + Live Deployment
+# Project 3 — CI/CD Pipeline
 
-This project implements a fully automated CI/CD pipeline to deploy the Inventory API (Project 2) to AWS EC2 using GitHub Actions.
+Automated deployment pipeline for the Inventory API (Project 2) using GitHub Actions and AWS EC2.
 
----
+## How it works
 
-## Original Project Goal
-
-> Deploy Project 2 to AWS EC2 automatically using GitHub Actions.
-
----
-
-## What Was Built
-
-- GitHub Actions workflow (`.github/workflows/deploy.yml`)
-- Automatic build and push to Docker Hub
-- SSH-based deployment to AWS EC2
-- Live API accessible via public IP
-
----
+Whenever I push code to the `main` branch, the pipeline kicks off. It runs a quick test to make sure the app loads, builds a new Docker image, pushes it to Docker Hub, and then uses SSH to log into my EC2 server and restart the containers.
 
 ## Pipeline Steps
 
-The pipeline triggers on every push to the `main` branch and runs:
+1. Checkout code.
+2. Run a basic test (`python -c "import app"`) to catch syntax errors.
+3. Build the Docker image.
+4. Push to Docker Hub (`mfraj1/inventory-api:latest`).
+5. SSH into EC2, pull the new image, and run `docker-compose up -d`.
 
-1. **Checkout** — pulls the latest code
-2. **Test** — verifies the Flask app loads correctly
-3. **Build** — builds the Docker image
-4. **Push** — pushes the image to Docker Hub (`mfraj1/inventory-api:latest`)
-5. **Deploy** — SSHs into EC2 and runs `docker-compose pull && up -d`
+## Live Link
 
----
+The API is running on AWS here: 
+http://3.111.37.122:5000/products
 
-## Secrets Used
+## Screenshot
 
-| Secret | Purpose |
-|--------|---------|
-| `DOCKER_USERNAME` | Docker Hub username (`mfraj1`) |
-| `DOCKER_PASSWORD` | Docker Hub access token |
-| `EC2_HOST` | EC2 public IP (`3.111.37.122`) |
-| `EC2_SSH_KEY` | Private SSH key for EC2 access |
+<img src="screenshots/cicd.png" width="600" alt="GitHub Actions pipeline" />
 
----
+*(Green checks mean the deployment worked)*
 
-## Live API
+## Secrets
 
-The deployed application is live at:
+I had to add these to GitHub to make it work without hardcoding passwords:
+- `DOCKER_USERNAME`
+- `DOCKER_PASSWORD`
+- `EC2_HOST`
+- `EC2_SSH_KEY`
 
-[https://3.111.37.122:5000/products](https://3.111.37.122:5000/products)
+## Stack
 
----
-
-## Technologies Used
-
-- GitHub Actions
-- Docker
-- Docker Hub
-- AWS EC2
-- SSH
-- Docker Compose
+GitHub Actions, Docker, Docker Hub, AWS EC2, SSH.
 
 ---
-
-## Status
-
-✅ Complete — pipeline runs automatically on push to `main` and deploys to EC2.
+Status: Completed 
