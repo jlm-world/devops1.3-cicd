@@ -38,4 +38,4 @@ I had to add these to GitHub to make it work without hardcoding passwords:
 GitHub Actions, Docker, Docker Hub, AWS EC2, SSH.
 
 ---
-Status: Completed 
+Status: Completed
